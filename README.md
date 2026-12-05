@@ -51,3 +51,9 @@ npm run dev
 - অতিথিরা শুধু উত্তর **পাঠাতে** পারে, অন্য কারও উত্তর পড়তে পারে না।
 - সব সম্পাদনা শুধু লগইন করা অ্যাডমিন করতে পারে (Supabase Row Level Security)।
 - `anon` key সাইটের কোডে থাকাই নিয়ম — এটা গোপন নয়, ওপরের নিয়মগুলোই সুরক্ষা দেয়। `service_role` key কখনো ব্যবহার করবেন না।
+
+## Auto-scroll, car and couple animation (v4)
+- 4 s after the envelope opens the groom boards the car, then the page scrolls by itself (flowers fall).
+- Visitor scrolling pauses it; 2 s after they stop it continues. A small pause button sits above the music button.
+- At the very end the gate opens, the bride walks out, the groom steps out of the car and they hold hands.
+- Dashboard → স্ক্রল: turn auto-scroll on/off and set the speed (px per second).

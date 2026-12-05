@@ -61,7 +61,7 @@ function Login() {
 /* ------------------------------------------------------------------ */
 /*  Dashboard shell                                                    */
 /* ------------------------------------------------------------------ */
-const TABS = [['rsvp', 'অতিথির উত্তর'], ['content', 'কনটেন্ট'], ['gallery', 'ছবি'], ['music', 'গান'], ['wishes', 'শুভেচ্ছা']]
+const TABS = [['rsvp', 'অতিথির উত্তর'], ['content', 'কনটেন্ট'], ['gallery', 'ছবি'], ['music', 'গান'], ['motion', 'স্ক্রল'], ['wishes', 'শুভেচ্ছা']]
 
 function Dashboard({ user }) {
   const [tab, setTab] = useState('rsvp')
@@ -111,6 +111,7 @@ function Dashboard({ user }) {
         {draft && tab === 'content' && <ContentTab d={draft} set={set} />}
         {draft && tab === 'gallery' && <GalleryTab d={draft} set={set} flash={flash} />}
         {draft && tab === 'music' && <MusicTab d={draft} set={set} flash={flash} />}
+        {draft && tab === 'motion' && <MotionTab d={draft} set={set} />}
       </main>
       {dirty && <p className="adm-dirty">অসংরক্ষিত পরিবর্তন আছে — উপরের “পরিবর্তন সংরক্ষণ করুন” চাপুন।</p>}
     </>
@@ -300,6 +301,25 @@ function MusicTab({ d, set, flash }) {
       <label className="adm-f">শব্দের মাত্রা: {Math.round((d.musicVolume ?? 0.6) * 100)}%
         <input type="range" min="0" max="100" value={Math.round((d.musicVolume ?? 0.6) * 100)} onChange={(e) => set(['musicVolume'], Number(e.target.value) / 100)} />
         <small>আপনার ফোনে গানের শব্দ এই মাত্রা মানে না (iPhone নিজের ভলিউম বাটন দিয়ে চলে)।</small>
+      </label>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Auto-scroll                                                        */
+/* ------------------------------------------------------------------ */
+const speedWord = (v) => (v <= 35 ? 'খুব ধীর' : v <= 75 ? 'ধীর' : v <= 120 ? 'মাঝারি' : v <= 170 ? 'দ্রুত' : 'খুব দ্রুত')
+function MotionTab({ d, set }) {
+  const speed = Number(d.scrollSpeed) > 0 ? Number(d.scrollSpeed) : 60
+  const on = d.autoScroll !== false
+  return (
+    <div className="adm-stack">
+      <p className="adm-lead">খাম খোলার ৪ সেকেন্ড পর (বর গাড়িতে ওঠার পর) সাইট নিজে নিজে নিচে স্ক্রল করতে শুরু করে। অতিথি স্ক্রল করলে সেটি থেমে যায়, আর অতিথি ২ সেকেন্ড থামলে আবার চলতে শুরু করে।</p>
+      <label className="adm-check wide"><input type="checkbox" checked={on} onChange={(e) => set(['autoScroll'], e.target.checked)} />অটো স্ক্রল চালু থাকুক</label>
+      <label className="adm-f">স্ক্রলের গতি: {speed} — {speedWord(speed)}
+        <input type="range" min="10" max="200" step="5" value={speed} disabled={!on} onChange={(e) => set(['scrollSpeed'], Number(e.target.value))} />
+        <small>বাঁ দিকে টানলে ধীরে, ডান দিকে টানলে দ্রুত স্ক্রল হবে। (সংখ্যাটি প্রতি সেকেন্ডে কত পিক্সেল নামবে তার হিসাব; সাধারণত ৪০–৮০ ভালো।)</small>
       </label>
     </div>
   )

@@ -4,6 +4,8 @@ export const defaultSite = {
   // Background music link (set from the Dashboard → গান). Leave empty to hide the music button.
   musicUrl: '',
   musicVolume: 0.6,      // 0 to 1
+  autoScroll: true,      // the page scrolls by itself 4 seconds after the envelope opens
+  scrollSpeed: 60,       // auto-scroll speed in pixels per second (set from the Dashboard → স্ক্রল)
   brideFirst: false,     // true = bride's name is written first everywhere
   bride: { name: 'বৃষ্টি', full: 'বৃষ্টি', father: 'জনাব সুমন রড্রিক্স', mother: 'জনাবা লিলি রড্রিক্স' },
   groom: { name: 'নিলয়', full: 'নিলয়', father: 'জনাব পিটার গমেজ', mother: 'জনাবা মারিয়া গমেজ' },

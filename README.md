@@ -1,9 +1,53 @@
-# Bengali Wedding Invitation (Phase 2: Frontend)
+# বিয়ের আমন্ত্রণ ওয়েবসাইট (v0.3 — ড্যাশবোর্ড + গান)
 
-## Run locally
-1. Install Node.js (LTS) from https://nodejs.org
-2. In this folder run:  npm install
-3. Then run:  npm run dev   (open the link shown, usually http://localhost:5173)
+React + Vite সাইট। কনটেন্ট, ছবি, গান আর অতিথির উত্তর — সবকিছু `/admin` ড্যাশবোর্ড থেকে চালানো যায়।
+ডেটা থাকে **Supabase**-এ (ফ্রি প্ল্যানেই চলে)। সাইট চলে Vercel-এ, কোড GitHub-এ।
 
-Sample content is in src/data/siteData.js. Fonts are in public/fonts (CustomBanglaFont).
-Phase 4 will move this content to Supabase and add the Admin Dashboard.
+## নতুন কী আছে
+- `/admin` — লগইন করে সব লেখা, তারিখ, অনুষ্ঠান, কর্মসূচি, যোগাযোগ বদলানো; ছবি আপলোড; গান আপলোড
+- অতিথির RSVP ফর্মের উত্তর দেখা, খোঁজা, ফিল্টার করা, Excel/CSV নামানো
+- শুভেচ্ছা বার্তা আপনি অনুমোদন দিলে তবেই সাইটে দেখায়
+- ডানদিকে নিচে স্পিকার বাটন (মিউট / আনমিউট)। **খাম খোলার পর** থেকে গান শুরু হয়
+- Supabase না জুড়লেও সাইট আগের মতোই চলে (নমুনা কনটেন্ট দেখায়)
+
+## একবারের সেটআপ (প্রায় ১৫ মিনিট)
+
+### ১. Supabase প্রজেক্ট
+1. https://supabase.com → New project (নাম যা খুশি, একটি পাসওয়ার্ড দিন, Region: Singapore)
+2. বাঁ মেনু **SQL Editor → New query** → `supabase/schema.sql` ফাইলের সবটুকু পেস্ট করে **Run**
+3. **Authentication → Users → Add user → Create new user**: আপনার ইমেইল ও পাসওয়ার্ড দিন (এটাই ড্যাশবোর্ডের লগইন)
+4. **Authentication → Sign In / Providers** (বা Settings) এ গিয়ে **"Allow new users to sign up" বন্ধ করুন** — নাহলে অন্য কেউ একাউন্ট খুলে ড্যাশবোর্ডে ঢুকতে পারবে
+5. **Project Settings → API** থেকে `Project URL` ও `anon public` key কপি করুন
+
+### ২. Vercel-এ দুটি মান যোগ
+Vercel → আপনার Project → **Settings → Environment Variables**:
+
+| Name | Value |
+|---|---|
+| `VITE_SUPABASE_URL` | Project URL |
+| `VITE_SUPABASE_ANON_KEY` | anon public key |
+
+তারপর **Deployments → ⋯ → Redeploy**।
+
+### ৩. কোড GitHub-এ তুলুন
+এই ফোল্ডারের ফাইলগুলো আপনার রিপোজিটরিতে আগের ফাইলের জায়গায় বসান (`.env` ফাইল কখনো GitHub-এ দেবেন না), commit ও push করুন। Vercel নিজে থেকে deploy করবে।
+
+### ৪. ব্যবহার
+`https://আপনার-সাইট.vercel.app/admin` → লগইন → কনটেন্ট বদলান → **পরিবর্তন সংরক্ষণ করুন**।
+
+## নিজের কম্পিউটারে চালাতে
+```
+npm install
+cp .env.example .env     # তারপর .env-এ Supabase মান বসান
+npm run dev
+```
+
+## গান সম্পর্কে
+- ড্যাশবোর্ড → **গান** থেকে MP3 আপলোড করুন (২৪ MB পর্যন্ত; ৩–৫ MB হলে সবচেয়ে ভালো)।
+- ফোনে ব্রাউজার গান নিজে থেকে চালাতে দেয় না; তাই অতিথি খামের বোতামে চাপ দিলেই (সেই চাপ থেকেই) গান "আনলক" হয় এবং খাম খোলা শেষ হলে ০:০০ থেকে বাজতে শুরু করে।
+- ডানদিকের নিচের বাটন: চালু থাকলে স্পিকারে তরঙ্গ, মিউট করলে ✕ চিহ্ন।
+
+## নিরাপত্তা
+- অতিথিরা শুধু উত্তর **পাঠাতে** পারে, অন্য কারও উত্তর পড়তে পারে না।
+- সব সম্পাদনা শুধু লগইন করা অ্যাডমিন করতে পারে (Supabase Row Level Security)।
+- `anon` key সাইটের কোডে থাকাই নিয়ম — এটা গোপন নয়, ওপরের নিয়মগুলোই সুরক্ষা দেয়। `service_role` key কখনো ব্যবহার করবেন না।

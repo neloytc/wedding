@@ -1,8 +1,9 @@
 // Original SVG wedding car (drawn for this project). Wheels are separate groups so GSAP can spin them.
-import { couple } from '../data/siteData'
+import { useSite } from '../lib/SiteContext'
 const flowers = [[128,40,6,0],[148,37,7,1],[168,37,6,2],[188,37,7,0],[208,38,6,1],[226,43,7,2],[246,56,6,0],[266,67,7,1],[290,75,6,2],[314,79,7,0],[336,86,6,1]]
 const fill = ['#F1CFD3', '#C9A24B', '#B84A5A']
 export default function BaraatCar({ flip = false }) {
+  const { couple } = useSite()
   return (
     <svg className="car-svg" viewBox="0 0 360 150" role="img" aria-label="ফুলে সাজানো বিয়ের গাড়ি">
       <g transform={flip ? 'translate(360 0) scale(-1 1)' : undefined}>

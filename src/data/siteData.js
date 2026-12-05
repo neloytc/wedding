@@ -1,8 +1,10 @@
-// Sample content. In Phase 4 this comes from Supabase and is edited in the Admin Dashboard.
-export const site = {
-  // Background music: put your own MP3 in public/music/ and write its path here, e.g. '/music/song.mp3'.
-  // Leave empty to hide the music button.
+// Default / fallback content. The live content is saved from the Dashboard (/admin) into Supabase
+// and overrides these values. If Supabase is not set up yet, the site simply shows this content.
+export const defaultSite = {
+  // Background music link (set from the Dashboard → গান). Leave empty to hide the music button.
   musicUrl: '',
+  musicVolume: 0.6,      // 0 to 1
+  brideFirst: false,     // true = bride's name is written first everywhere
   bride: { name: 'বৃষ্টি', full: 'বৃষ্টি', father: 'জনাব সুমন রড্রিক্স', mother: 'জনাবা লিলি রড্রিক্স' },
   groom: { name: 'নিলয়', full: 'নিলয়', father: 'জনাব পিটার গমেজ', mother: 'জনাবা মারিয়া গমেজ' },
   weddingDate: '2026-12-28T12:00',
@@ -38,5 +40,17 @@ export const site = {
   ],
 }
 
-// Names appear in this order everywhere (hero, envelope, footer, car). To put the bride first, swap the two.
-export const couple = [site.groom, site.bride]
+const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {})
+// Combine saved content with the defaults so a missing field never breaks the page.
+export function mergeSite(remote) {
+  const r = obj(remote)
+  return {
+    ...defaultSite, ...r,
+    bride: { ...defaultSite.bride, ...obj(r.bride) },
+    groom: { ...defaultSite.groom, ...obj(r.groom) },
+    invitation: { ...defaultSite.invitation, ...obj(r.invitation) },
+    blessing: { ...defaultSite.blessing, ...obj(r.blessing) },
+  }
+}
+// Names appear in this order everywhere (hero, envelope, footer, car). Controlled by "brideFirst" in the Dashboard.
+export const coupleOf = (s) => (s.brideFirst ? [s.bride, s.groom] : [s.groom, s.bride])

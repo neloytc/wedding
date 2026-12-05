@@ -1,9 +1,10 @@
-import { site, couple } from '../data/siteData'
+import { useSite } from '../lib/SiteContext'
 import { fullDate } from '../lib/format'
 import { Corner, Flower } from './Floral'
 import Petals from './Petals'
 
 export default function Hero() {
+  const { site, couple } = useSite()
   const down = () => document.getElementById('blessing')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   return (
     <header className="hero" id="top">

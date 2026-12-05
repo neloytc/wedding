@@ -240,5 +240,13 @@ blockquote { background: var(--cream); border-left: 3px solid var(--gold-soft); 
 .ribbons .rib { transform-box: fill-box; transform-origin: right center; animation: flutter .7s ease-in-out infinite alternate; } .ribbons .r2 { animation-delay: .25s; }
 
 /* ---------- music button ---------- */
-.music { position: fixed; right: 1rem; bottom: calc(var(--road-h) + .9rem); z-index: 60; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold-soft); background: var(--maroon); color: var(--ivory); font-size: 1.4rem; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
-.music[aria-pressed="false"] { opacity: .75; }
+.music { position: fixed; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: calc(var(--road-h) + .9rem); z-index: 60; width: 52px; height: 52px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold-soft); background: var(--maroon); color: var(--ivory); cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.28); transition: background .3s, color .3s, transform .2s; animation: rise .9s 2.4s ease backwards; }
+.music:active { transform: scale(.94); }
+.music[aria-pressed="false"] { background: var(--ivory); color: var(--maroon); }
+.music::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--gold-soft); opacity: 0; pointer-events: none; }
+.music.on::after { animation: musicPulse 2.4s ease-out infinite; }
+.music .w1, .music .w2 { transform-origin: 12.5px 12px; }
+.music.on .w1 { animation: wave 1.6s ease-in-out infinite; } .music.on .w2 { animation: wave 1.6s .25s ease-in-out infinite; }
+@keyframes musicPulse { 0% { transform: scale(1); opacity: .8 } 100% { transform: scale(1.6); opacity: 0 } }
+@keyframes wave { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+@media (prefers-reduced-motion: reduce) { .music, .music.on::after, .music.on .w1, .music.on .w2 { animation: none; } }

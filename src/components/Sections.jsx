@@ -1,9 +1,10 @@
-import { site, couple } from '../data/siteData'
+import { useSite } from '../lib/SiteContext'
 import useCountdown from '../hooks/useCountdown'
 import { toBn, dateParts, timeBn, fullDate, dayMonth, timeOnly, calendarLink, mapsLink } from '../lib/format'
 import { Divider, Flower } from './Floral'
 
 export function Blessing() {
+  const { site, couple } = useSite()
   const b = site.blessing
   return (
     <section className="sec tint" id="blessing">
@@ -16,6 +17,7 @@ export function Blessing() {
 
 /* "সামনেই আমাদের শুভদিন" – corner button + date details, placed just above the countdown */
 export function SaveTheDate() {
+  const { site, couple } = useSite()
   const d = dateParts(site.weddingDate)
   const go = () => document.getElementById('countdown')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   return (
@@ -35,6 +37,7 @@ export function SaveTheDate() {
 }
 
 export function Countdown() {
+  const { site, couple } = useSite()
   const t = useCountdown(site.weddingDate)
   const items = [['days', 'দিন'], ['hours', 'ঘণ্টা'], ['minutes', 'মিনিট'], ['seconds', 'সেকেন্ড']]
   return (
@@ -50,6 +53,7 @@ export function Countdown() {
 }
 
 export function Invitation() {
+  const { site, couple } = useSite()
   const i = site.invitation
   return (
     <section className="sec" id="invitation">
@@ -77,6 +81,7 @@ function Profile({ role, p }) {
   )
 }
 export function Families() {
+  const { site, couple } = useSite()
   return (
     <section className="sec tint" id="families">
       <h2>দুই পরিবার, এক বন্ধন</h2><Divider />
@@ -86,6 +91,7 @@ export function Families() {
 }
 
 export function Events() {
+  const { site, couple } = useSite()
   return (
     <section className="sec tint" id="events">
       <h2>আনন্দ-আয়োজন</h2><Divider />
@@ -107,6 +113,7 @@ export function Events() {
 }
 
 export function Schedule() {
+  const { site, couple } = useSite()
   return (
     <section className="sec" id="schedule">
       <h2>বিয়ের দিনের কর্মসূচি</h2><Divider />
@@ -118,6 +125,7 @@ export function Schedule() {
 }
 
 export function Gift() {
+  const { site, couple } = useSite()
   return (
     <section className="sec tint" id="gift">
       <p className="quote">“{site.gift}”</p>
@@ -126,6 +134,7 @@ export function Gift() {
 }
 
 export function Contact() {
+  const { site, couple } = useSite()
   return (
     <section className="sec" id="contact">
       <h2>কোনো সাহায্য লাগবে?</h2><Divider />
@@ -143,6 +152,7 @@ export function Contact() {
 }
 
 export function Footer() {
+  const { site, couple } = useSite()
   return (
     <footer className="footer">
       <Divider />

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from '../lib/gsapSetup'
-import { site, couple } from '../data/siteData'
+import { useSite } from '../lib/SiteContext'
 import { fullDate } from '../lib/format'
 import { Corner, Flower } from './Floral'
 import Petals from './Petals'
@@ -8,6 +8,7 @@ import Petals from './Petals'
 const SPARKS = Array.from({ length: 22 }, (_, i) => ({ a: (i / 22) * Math.PI * 2 + (i % 3) * .2, d: 70 + ((i * 29) % 90), s: .5 + ((i * 7) % 10) / 10 }))
 
 export default function EnvelopeIntro({ onOpen }) {
+  const { site, couple } = useSite()
   const root = useRef(null), idle = useRef(null), tilt = useRef(null)
   const [busy, setBusy] = useState(false)
   const guest = (new URLSearchParams(window.location.search).get('guest') || '').slice(0, 60)

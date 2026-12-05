@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { site } from '../data/siteData'
+import { useSite } from '../lib/SiteContext'
 import { Divider } from './Floral'
 
 export default function Gallery() {
+  const { site } = useSite()
   const items = site.gallery
   const [open, setOpen] = useState(null)
   const startX = useRef(0)
@@ -15,7 +16,7 @@ export default function Gallery() {
     return () => { window.removeEventListener('keydown', key); document.body.style.overflow = '' }
   }, [open])
   const tile = (g, big) => g.src
-    ? <img src={g.src} alt={g.cap} loading="lazy" />
+    ? <img src={g.src} alt={g.cap} loading="lazy" decoding="async" style={{ aspectRatio: g.ratio || undefined }} />
     : <div className={'ph' + (big ? ' big' : '')} style={{ aspectRatio: g.ratio }}><span>{g.cat}</span></div>
   return (
     <section className="sec" id="gallery">

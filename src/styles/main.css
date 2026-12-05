@@ -264,3 +264,65 @@ blockquote { background: var(--cream); border-left: 3px solid var(--gold-soft); 
 @keyframes musicPulse { 0% { transform: scale(1); opacity: .8 } 100% { transform: scale(1.6); opacity: 0 } }
 @keyframes wave { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
 @media (prefers-reduced-motion: reduce) { .music, .music.on::after, .music.on .w1, .music.on .w2 { animation: none; } }
+
+/* ---------- ribbon envelope + cinematic wedding journey ---------- */
+.intro-top { font-size: clamp(1.55rem, 5vw, 1.85rem); letter-spacing: .02em; }
+.env-ribbon { position:absolute; inset:0; z-index:5; pointer-events:none; }
+.env-ribbon i { position:absolute; display:block; background:linear-gradient(90deg,#8d5d20,#f5dc91 28%,#c49a43 55%,#f8e6ac 78%,#986d29); box-shadow:0 2px 5px #3b17204d,inset 0 1px 2px #fff8; }
+.env-ribbon .ribbon-v { width:8%; height:100%; left:46%; top:0; }
+.env-ribbon .ribbon-h { height:9%; width:100%; top:47%; left:0; }
+.env-bow { position:absolute; z-index:7; left:50%; top:45%; width:76px; height:42px; transform:translate(-50%,-50%); filter:drop-shadow(0 4px 4px #32121d66); }
+.env-bow i { position:absolute; top:7px; width:34px; height:27px; border:5px solid #d9b25b; background:linear-gradient(135deg,#f8e5a9,#a8782b); border-radius:70% 15% 70% 15%; }
+.env-bow i:first-child { left:3px; transform:rotate(22deg); }.env-bow i:nth-child(2){right:3px;transform:scaleX(-1) rotate(22deg)}
+.env-bow b { position:absolute; left:31px; top:14px; width:15px; height:15px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#fff0b6,#b88731); }
+.env-fold { position:absolute; inset:0; z-index:4; pointer-events:none; }
+.fold-left { clip-path:polygon(0 0,50% 52%,0 100%); background:linear-gradient(90deg,#5b1728,#9a3b50); transform-origin:left center; }
+.fold-right { clip-path:polygon(100% 0,50% 52%,100% 100%); background:linear-gradient(270deg,#511526,#8b3448); transform-origin:right center; }
+.fold-bottom { clip-path:polygon(0 100%,50% 52%,100% 100%); background:linear-gradient(0deg,#561827,#a74658); transform-origin:center bottom; }
+.env-ribbon,.env-bow { will-change:transform,opacity; }
+
+.journey-world { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0; overflow:hidden; transition:opacity .9s ease; }
+.opened .journey-world { opacity:1; }
+.journey-sky { position:absolute; inset:0 0 0; overflow:hidden; background:linear-gradient(180deg,#d9eef1 0%,#f5f0d9 60%,#d9e5c8 100%); transition:background 1.2s ease; }
+.scene-hills .journey-sky { background:linear-gradient(#b9d5e6,#f2e8c9 66%,#b7cda6); }
+.scene-sea .journey-sky { background:linear-gradient(#9ed2e4,#f6e9c9 63%,#a4d5d4); }
+.scene-waterfall .journey-sky { background:linear-gradient(#c4e3e9,#f0ead7 62%,#9dbd9d); }
+.scene-garden .journey-sky { background:linear-gradient(#c4e8e3,#f8edce 65%,#b6d2a2); }
+.journey-sun { position:absolute; width:clamp(55px,9vw,105px); aspect-ratio:1; border-radius:50%; right:13%; top:10%; background:radial-gradient(circle,#fff8cf,#f7d58d 68%,#f7d58d00 72%); filter:blur(1px); }
+.journey-mountains { position:absolute; left:-5%; right:-5%; bottom:27%; height:46%; background:#a9c8b5; clip-path:polygon(0 75%,13% 32%,22% 62%,38% 12%,53% 66%,67% 22%,83% 68%,94% 35%,100% 74%,100% 100%,0 100%); opacity:.68; transition:all 1s; }
+.scene-sea .journey-mountains { background:#8bb8c6; clip-path:polygon(0 72%,12% 60%,25% 70%,39% 64%,54% 70%,70% 62%,86% 70%,100% 61%,100% 100%,0 100%); }
+.scene-waterfall .journey-mountains { background:#8eae9a; clip-path:polygon(0 68%,18% 18%,34% 55%,49% 4%,66% 55%,83% 16%,100% 68%,100% 100%,0 100%); }
+.journey-hills { position:absolute; left:-8%; right:-8%; bottom:19%; height:34%; border-radius:50% 50% 0 0; background:linear-gradient(180deg,#b4c99a,#88ad7d); transition:background 1s; }
+.scene-sea .journey-hills { background:linear-gradient(180deg,#78c7cb,#4ca4b0); height:22%; bottom:20%; border-radius:0; }
+.scene-waterfall .journey-hills { background:linear-gradient(180deg,#9ebd8b,#648f73); }
+.journey-water { position:absolute; right:12%; bottom:24%; width:20%; height:20%; border-radius:50% 50% 0 0; background:linear-gradient(#d7f3ed,#78bdc4); opacity:0; transition:opacity .8s; }
+.scene-sea .journey-water,.scene-waterfall .journey-water { opacity:.9; }
+.scene-waterfall .journey-water { right:42%; width:12%; height:34%; border-radius:45%; background:linear-gradient(90deg,#e7fbfa,#70c6d0,#e7fbfa); }
+.journey-trees { position:absolute; bottom:19%; left:3%; right:3%; font-size:clamp(1.2rem,4vw,2.5rem); letter-spacing:1.5vw; opacity:.68; white-space:nowrap; }
+.bird { position:absolute; z-index:2; font-style:normal; color:#526d70; font-size:2.3rem; animation:birdFly 12s linear infinite; }
+.bird-a{top:20%;left:-5%}.bird-b{top:28%;left:-25%;animation-delay:-4s}.bird-c{top:13%;left:-45%;animation-delay:-8s}
+@keyframes birdFly { to { transform:translateX(125vw) translateY(-25px) } }
+.journey-road { position:absolute; left:0; right:0; bottom:0; height:clamp(100px,19vh,170px); background:linear-gradient(180deg,#777d78,#444d4c); border-top:8px solid #c6b99b; box-shadow:0 -12px 25px #344c3c33; }
+.journey-road-lines { position:absolute; top:48%; left:0; right:0; height:7px; background:repeating-linear-gradient(90deg,#f8e9b8 0 55px,transparent 55px 105px); animation:roadMove .75s linear infinite; }
+@keyframes roadMove { to { background-position:-105px 0 } }
+.journey-car { position:absolute; z-index:4; width:clamp(220px,42vw,430px); left:4%; bottom:clamp(54px,9vh,92px); filter:drop-shadow(0 12px 10px #25302c66); animation:carCruise 2.6s ease-in-out infinite alternate; }
+.journey-car-svg { width:100%; display:block; overflow:visible; }
+@keyframes carCruise { from { transform:translateY(0) } to { transform:translateY(-4px) } }
+.traffic { position:absolute; z-index:3; bottom:clamp(43px,7vh,72px); font-size:clamp(1.8rem,4vw,3.2rem); filter:drop-shadow(0 5px 3px #20202055); }
+.traffic-rickshaw { animation:trafficLeft 13s linear infinite; }.traffic-other { bottom:clamp(45px,8vh,80px); animation:trafficRight 17s linear infinite; animation-delay:-8s; }
+@keyframes trafficLeft { from { transform:translateX(110vw) } to { transform:translateX(-20vw) } }
+@keyframes trafficRight { from { transform:translateX(-20vw) } to { transform:translateX(110vw) } }
+.hero, main, footer { position:relative; z-index:1; }
+.hero { background:linear-gradient(180deg,rgba(255,250,240,.77),rgba(251,246,234,.62)); }
+.sec { background-color:rgba(251,246,234,.76); backdrop-filter:blur(2px); }
+.sec.tint { background-color:rgba(243,233,210,.78); }
+.footer { position:relative; z-index:1; background:rgba(251,246,234,.82); }
+.drive { display:none !important; }
+@media (max-width:600px) { .journey-car { left:1%; width:clamp(205px,66vw,300px); bottom:clamp(57px,9vh,82px); } .journey-road { height:112px; } .journey-trees { bottom:19%; } }
+@media (prefers-reduced-motion:reduce) { .bird,.journey-road-lines,.traffic,.journey-car { animation:none!important; } }
+/* Keep the animated vehicle and road visible above the scrolling invitation text. */
+.journey-world { z-index:auto; }
+.journey-sky { z-index:0; }
+.journey-road { position:fixed; z-index:38; }
+.journey-car { position:fixed; z-index:42; }
+.traffic { position:fixed; z-index:40; }

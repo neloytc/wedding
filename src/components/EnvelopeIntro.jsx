@@ -123,12 +123,6 @@ export default function EnvelopeIntro({ onOpen }) {
     // 0 - settle flat, controls fade away
     tl.to(q('.env'), { y: 0, rotationX: 0, rotationY: 0, duration: .6, ease: 'power2.out', overwrite: 'auto' }, 0)
       .to(q('.env-open, .intro-hint, .intro-top'), { opacity: 0, y: 10, duration: .4 }, 0)
-      // 1 - ribbon and bow release before the envelope panels unfold
-      .to(q('.env-ribbon'), { opacity: 0, scale: .7, duration: .55, ease: 'power2.in' }, .12)
-      .to(q('.env-bow'), { y: -32, rotation: 22, opacity: 0, duration: .65, ease: 'power2.in' }, .12)
-      .to(q('.fold-left'), { xPercent: -105, rotation: -8, opacity: 0, duration: .85, ease: 'power2.inOut' }, .55)
-      .to(q('.fold-right'), { xPercent: 105, rotation: 8, opacity: 0, duration: .85, ease: 'power2.inOut' }, .72)
-      .to(q('.fold-bottom'), { yPercent: 110, opacity: 0, duration: .8, ease: 'power2.inOut' }, .9)
       // 1 - the wax seal is pressed, then cracks in two and the halves fall away
       .to(q('.seal'), { scale: .93, duration: .2, ease: 'power2.in' }, 0)
       .to(q('.seal-ring'), { opacity: 0, duration: .15, overwrite: 'auto' }, 0)
@@ -190,11 +184,6 @@ export default function EnvelopeIntro({ onOpen }) {
             </div>
             <i className="env-sheen" />
           </div>
-          <div className="env-fold fold-left" />
-          <div className="env-fold fold-right" />
-          <div className="env-fold fold-bottom" />
-          <div className="env-ribbon"><i className="ribbon-v"/><i className="ribbon-h"/></div>
-          <div className="env-bow"><i/><i/><b/></div>
           <svg className="env-svg flap-cast" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
             <linearGradient id="cast-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity=".5" /><stop offset="1" stopColor="#000" stopOpacity="0" /></linearGradient>
             <polygon points="0,0 300,0 150,138" fill="url(#cast-g)" />

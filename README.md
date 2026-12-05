@@ -57,9 +57,3 @@ npm run dev
 - Visitor scrolling pauses it; 2 s after they stop it continues. A small pause button sits above the music button.
 - At the very end the gate opens, the bride walks out, the groom steps out of the car and they hold hands.
 - Dashboard → স্ক্রল: turn auto-scroll on/off and set the speed (px per second).
-
-## Wedding journey redesign
-
-The guest-facing invitation now uses a ribbon-tied envelope intro with staged envelope folds, followed by a modern wedding-car journey. The animated scene includes the groom in a grey suit and bride in a white gown, a continuously moving road, looping rickshaw/traffic, flying birds, and scenery that changes as guests scroll through the invitation. The existing invitation content, admin route, Supabase integration, RSVP, wishes, gallery, music, and auto-scroll code have been retained.
-
-Install dependencies with `npm install`, then run `npm run dev` or `npm run build` as usual.

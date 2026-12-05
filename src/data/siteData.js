@@ -1,5 +1,8 @@
 // Sample content. In Phase 4 this comes from Supabase and is edited in the Admin Dashboard.
 export const site = {
+  // Background music: put your own MP3 in public/music/ and write its path here, e.g. '/music/song.mp3'.
+  // Leave empty to hide the music button.
+  musicUrl: '',
   bride: { name: 'মিতালী', full: 'মিতালী রড্রিক্স', father: 'জনাব সুমন রড্রিক্স', mother: 'জনাবা লিলি রড্রিক্স', intro: 'পরিবারের আদরের ছোট মেয়ে। গান আর বাগান তার প্রিয়।' },
   groom: { name: 'অনিক', full: 'অনিক গমেজ', father: 'জনাব পিটার গমেজ', mother: 'জনাবা মারিয়া গমেজ', intro: 'শান্ত স্বভাবের মানুষ। বই পড়া আর ভ্রমণ তার নেশা।' },
   weddingDate: '2027-02-19T16:00',

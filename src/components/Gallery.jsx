@@ -19,7 +19,7 @@ export default function Gallery() {
     : <div className={'ph' + (big ? ' big' : '')} style={{ aspectRatio: g.ratio }}><span>{g.cat}</span></div>
   return (
     <section className="sec" id="gallery">
-      <h2>টুকরো মুহূর্ত</h2><Divider />
+      <h2>টুকরো মুহূর্ত</h2><p className="sub-title">পথে পথে চলতে চলতে</p><Divider />
       <div className="masonry">
         {items.map((g, i) => (
           <button key={g.id} className="m-item" onClick={() => setOpen(i)} aria-label={`${g.cap} বড় করে দেখুন`}>{tile(g)}</button>

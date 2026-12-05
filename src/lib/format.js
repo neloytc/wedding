@@ -4,6 +4,12 @@ const fmt = (opts) => new Intl.DateTimeFormat('bn-BD', opts)
 export const fullDate = (iso) => fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso))
 export const dayMonth = (iso) => fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso))
 export const timeOnly = (iso) => fmt({ hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(iso))
+export const dateParts = (iso) => { const d = new Date(iso); return { weekday: fmt({ weekday: 'long' }).format(d), dayMonth: fmt({ day: 'numeric', month: 'long' }).format(d), year: fmt({ year: 'numeric' }).format(d) } }
+export const timeBn = (iso) => {
+  const d = new Date(iso), h = d.getHours(), m = d.getMinutes()
+  const part = h < 4 ? 'রাত' : h < 6 ? 'ভোর' : h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 17 ? 'বিকেল' : h < 19 ? 'সন্ধ্যা' : 'রাত'
+  return `${part} ${toBn(h % 12 || 12)}${m ? ':' + toBn(String(m).padStart(2, '0')) : ''} টা`
+}
 const pad = (n) => String(n).padStart(2, '0')
 const utc = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`
 export const calendarLink = (ev) => {

@@ -19,11 +19,11 @@ export function Rsvp() {
     setBusy(false); setRes(r.status)
   }
   if (res) return (
-    <section className="sec tint" id="rsvp"><h2>ধন্যবাদ</h2><Divider />
+    <section className="sec" id="rsvp"><h2>ধন্যবাদ</h2><Divider />
       <p className="lead">{res === 'updated' ? 'আপনার আগের উত্তর হালনাগাদ করা হয়েছে।' : 'আপনার উত্তর আমাদের কাছে পৌঁছে গেছে।'}</p>
     </section>)
   return (
-    <section className="sec tint" id="rsvp">
+    <section className="sec" id="rsvp">
       <h2>আপনি আসছেন তো?</h2><Divider />
       <form className="form" onSubmit={submit} noValidate>
         <label>আপনার নাম<input value={f.name} onChange={set('name')} autoComplete="name" />{err.name && <small role="alert">{err.name}</small>}</label>
@@ -52,7 +52,7 @@ export function Wishes() {
     setErr(''); await submitWish({ name: f.name.trim(), text: f.text.trim() }); setSent(true)
   }
   return (
-    <section className="sec" id="wishes">
+    <section className="sec tint" id="wishes">
       <h2>ভালোবাসার চিরকুট</h2><Divider />
       <div className="wish-list">{site.wishes.map((w, i) => <blockquote key={i}><p>“{w.text}”</p><cite>{w.name}</cite></blockquote>)}</div>
       {sent ? <p className="lead small">ধন্যবাদ। আপনার বার্তা অনুমোদনের পর এখানে দেখা যাবে।</p> : (

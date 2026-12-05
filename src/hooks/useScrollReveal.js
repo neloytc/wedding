@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { gsap, ScrollTrigger } from '../lib/gsapSetup'
-const GROUPS = ['.sec > h2', '.letter', '.arch', '.story li', '.card', '.count-box', '.timeline li', '.wish-list blockquote', '.quote', '.m-item']
+const GROUPS = ['.sec > h2', '.date-kicker', '.date-card', '.sub-title', '.letter', '.arch', '.story li', '.card', '.count-box', '.timeline li', '.wish-list blockquote', '.quote', '.m-item']
 export default function useScrollReveal(ready) {
   useLayoutEffect(() => {
     if (!ready) return

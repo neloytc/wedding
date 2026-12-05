@@ -1,7 +1,7 @@
-import { site } from '../data/siteData'
+import { site, couple } from '../data/siteData'
 import useCountdown from '../hooks/useCountdown'
-import { toBn, fullDate, dayMonth, timeOnly, calendarLink, mapsLink } from '../lib/format'
-import { Divider } from './Floral'
+import { toBn, dateParts, timeBn, fullDate, dayMonth, timeOnly, calendarLink, mapsLink } from '../lib/format'
+import { Divider, Flower } from './Floral'
 
 export function Blessing() {
   const b = site.blessing
@@ -14,18 +14,37 @@ export function Blessing() {
   )
 }
 
+/* "সামনেই আমাদের শুভদিন" – corner button + date details, placed just above the countdown */
+export function SaveTheDate() {
+  const d = dateParts(site.weddingDate)
+  const go = () => document.getElementById('countdown')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  return (
+    <section className="sec date-sec" id="shubhodin">
+      <button type="button" className="corner-btn" onClick={go}><i aria-hidden="true">✦</i>সামনেই আমাদের শুভদিন</button>
+      <p className="date-kicker">দিনটি মনে রাখবেন</p>
+      <div className="date-card">
+        <Flower size={30} className="date-flower" />
+        <p className="d-week">{d.weekday}</p>
+        <p className="d-day">{d.dayMonth}</p>
+        <p className="d-year">{d.year}</p>
+        <span className="d-line" aria-hidden="true" />
+        <p className="d-time">সময়: <b>{timeBn(site.weddingDate)}</b></p>
+      </div>
+    </section>
+  )
+}
+
 export function Countdown() {
   const t = useCountdown(site.weddingDate)
   const items = [['days', 'দিন'], ['hours', 'ঘণ্টা'], ['minutes', 'মিনিট'], ['seconds', 'সেকেন্ড']]
   return (
-    <section className="sec" id="countdown">
+    <section className="sec tint" id="countdown">
       <h2>শুভক্ষণের আর বাকি</h2><Divider />
       <div className="count" role="timer" aria-live="off">
         {items.map(([k, l]) => (
           <div key={k} className="count-box"><b>{toBn(String(t[k]).padStart(2, '0'))}</b><span>{l}</span></div>
         ))}
       </div>
-      <p className="lead small">{fullDate(site.weddingDate)}, {timeOnly(site.weddingDate)}</p>
     </section>
   )
 }
@@ -33,11 +52,11 @@ export function Countdown() {
 export function Invitation() {
   const i = site.invitation
   return (
-    <section className="sec tint" id="invitation">
+    <section className="sec" id="invitation">
       <div className="letter">
         <h2>{i.greeting}</h2>
         <p>{i.body}</p>
-        <p className="sign">{site.bride.name} ও {site.groom.name}</p>
+        <p className="sign">{couple[0].name} ও {couple[1].name}</p>
       </div>
     </section>
   )
@@ -46,44 +65,29 @@ export function Invitation() {
 function Profile({ role, p }) {
   return (
     <article className="arch">
-      <div className="arch-photo" role="img" aria-label={`${role} এর ছবি`}>{p.photo ? <img src={p.photo} alt="" loading="lazy" /> : <span>ছবি</span>}</div>
+      <Flower size={34} className="arch-flower" />
       <p className="role">{role}</p>
       <h3>{p.full}</h3>
-      <p className="parents">পিতা: {p.father}<br />মাতা: {p.mother}</p>
-      <p className="intro">{p.intro}</p>
+      <span className="arch-line" aria-hidden="true" />
+      <dl className="parents">
+        <div><dt>পিতা</dt><dd>{p.father}</dd></div>
+        <div><dt>মাতা</dt><dd>{p.mother}</dd></div>
+      </dl>
     </article>
   )
 }
 export function Families() {
   return (
-    <section className="sec" id="families">
+    <section className="sec tint" id="families">
       <h2>দুই পরিবার, এক বন্ধন</h2><Divider />
-      <div className="pair"><Profile role="কনে" p={site.bride} /><Profile role="বর" p={site.groom} /></div>
-    </section>
-  )
-}
-
-export function LoveStory() {
-  return (
-    <section className="sec tint" id="story">
-      <h2>আমাদের গল্প</h2><Divider />
-      <ol className="story">
-        {site.story.map((s, i) => (
-          <li key={i}>
-            <div className="story-card">
-              {s.img && <img src={s.img} alt="" loading="lazy" />}
-              <time>{s.date}</time><h3>{s.title}</h3><p>{s.text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <div className="pair"><Profile role="বর" p={site.groom} /><Profile role="কনে" p={site.bride} /></div>
     </section>
   )
 }
 
 export function Events() {
   return (
-    <section className="sec" id="events">
+    <section className="sec tint" id="events">
       <h2>আনন্দ-আয়োজন</h2><Divider />
       <div className="cards">
         {site.events.map((ev) => (
@@ -104,27 +108,11 @@ export function Events() {
 
 export function Schedule() {
   return (
-    <section className="sec tint" id="schedule">
+    <section className="sec" id="schedule">
       <h2>বিয়ের দিনের কর্মসূচি</h2><Divider />
       <ol className="timeline">
         {site.schedule.map((s, i) => <li key={i}><b>{s.time}</b><span>{s.title}</span></li>)}
       </ol>
-    </section>
-  )
-}
-
-export function DressCode() {
-  return (
-    <section className="sec" id="dress">
-      <h2>সাজপোশাক</h2><Divider />
-      <div className="cards">
-        {site.dress.map((d, i) => (
-          <article className="card dress" key={i}>
-            <span className="swatch" style={{ background: d.hex }} aria-hidden="true" />
-            <h3>{d.event}</h3><p className="venue">{d.color}</p><p className="addr">{d.text}</p>
-          </article>
-        ))}
-      </div>
     </section>
   )
 }
@@ -159,7 +147,7 @@ export function Footer() {
     <footer className="footer">
       <Divider />
       <p className="hero-sub">আপনার আগমনে পূর্ণ হবে আমাদের আনন্দ</p>
-      <p className="names small"><span>{site.bride.name}</span><em>ও</em><span>{site.groom.name}</span></p>
+      <p className="names small"><span>{couple[0].name}</span><em>ও</em><span>{couple[1].name}</span></p>
       <p className="hero-date">{fullDate(site.weddingDate)}</p>
       <p className="lead small">আপনাদের ভালোবাসা ও প্রার্থনার জন্য অন্তর থেকে কৃতজ্ঞতা।</p>
     </footer>
